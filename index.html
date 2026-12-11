@@ -3,56 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Watch the video</title>
-<meta name="description" content="Watch this video in its original quality.">
-<!-- Link preview (Instagram DMs, WhatsApp, etc.). My -Edit1.onrender.com. -->
-<meta property="og:title" content="Watch the video">
+<title>Videos</title>
+<meta name="description" content="Watch these videos in their original quality.">
+<!-- Link preview. Replace YOUR-SITE with your Render URL. -->
+<meta property="og:title" content="Videos">
 <meta property="og:description" content="Original quality, no compression.">
-<meta property="og:type" content="video.other">
-<meta property="og:image" content="https://YOUR-SITE.onrender.com/poster.jpg">
-<meta property="og:video" content="https://YOUR-SITE.onrender.com/video.mp4">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="1280">
-<meta property="og:video:height" content="720">
+<meta property="og:image" content="https://YOUR-SITE.onrender.com/posters/video-1.jpg">
 <meta name="theme-color" content="#15171f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* =========================================================
+   ADD YOUR VIDEOS HERE
+   1. Upload the video to the "videos" folder
+   2. (Optional) upload a thumbnail to the "posters" folder
+   3. Add one line below. Newest first looks best.
+   ========================================================= */
+const SITE_TITLE = "Videos";
+const videos = [
+  { file: "video-1.mp4", title: "Video 1", poster: "video-1.jpg" },
+  // { file: "my-next-video.mp4", title: "My next video", poster: "my-next-video.jpg" },
+];
+</script>
 <style>
-:root{--bg:#15171f;--screen:#000;--fg:#ece8df;--muted:#8d909c;--accent:#e0b25c;color-scheme:dark}
+:root{--bg:#15171f;--card:#1d2029;--fg:#ece8df;--muted:#8d909c;--accent:#e0b25c;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font:400 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-  display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-main{width:100%;max-width:1100px}
-.frame{position:relative;border-radius:14px;overflow:hidden;background:var(--screen);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-video{display:block;width:100%;max-height:82vh;background:var(--screen)}
-.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;
-  background:var(--accent);display:grid;place-items:center;transition:transform .2s}
-.play:hover{transform:scale(1.06)}
-.play:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.play svg{width:30px;height:30px;margin-left:5px;fill:var(--bg)}
-.play[hidden]{display:none}
-footer{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:13px}
-footer a{color:var(--fg);text-decoration:none;font-weight:600}
-footer a:hover{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){.play{transition:none}}
+html{scroll-padding-top:env(safe-area-inset-top)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:-.02em;margin:8px 0 20px}
+a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.item{display:block;text-decoration:none;border-radius:12px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.item:hover .thumb img,.item:hover .thumb video{transform:scale(1.04)}
+.item h2{font-size:15px;font-weight:600;margin:8px 2px 0}
+.item:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+/* player view */
+.player[hidden],.list[hidden]{display:none}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;margin-bottom:14px}
+.back:hover{color:var(--fg)}
+.frame{border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.frame video{display:block;width:100%;max-height:78vh;background:#000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.bar h2{margin:0;font-size:20px;font-weight:700}
+.actions{display:flex;gap:10px}
+button,.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;
+  background:var(--card);color:var(--fg)}
+button.primary{background:var(--accent);color:var(--bg)}
+button:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.empty{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="frame">
-    <video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
-    <button class="play" id="p" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
-  </div>
-  <footer>
-    <span>Original quality</span>
-    <a href="video.mp4" download>Download video</a>
-  </footer>
-</main>
+<div class="wrap">
+  <section class="list" id="list">
+    <h1 id="siteTitle"></h1>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="player" id="player" hidden>
+    <a class="back" href="#">← All videos</a>
+    <div class="frame"><video id="pv" controls playsinline preload="metadata"></video></div>
+    <div class="bar">
+      <h2 id="ptitle"></h2>
+      <div class="actions">
+        <button class="primary" id="copy">Copy link</button>
+        <a class="btn" id="dl" download>Download</a>
+      </div>
+    </div>
+  </section>
+</div>
+
 <script>
-const v=document.getElementById('v'),p=document.getElementById('p');
-p.addEventListener('click',()=>{v.controls=true;p.hidden=true;v.play();});
-v.addEventListener('play',()=>{v.controls=true;p.hidden=true;});
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+videos.forEach(v => v.id = slug(v.title || v.file));
+document.title = SITE_TITLE;
+document.getElementById("siteTitle").textContent = SITE_TITLE;
+
+const grid = document.getElementById("grid");
+if (!videos.length) grid.innerHTML = '<p class="empty">No videos yet. Add one to the list in index.html.</p>';
+videos.forEach(v => {
+  const a = document.createElement("a");
+  a.className = "item"; a.href = "#" + v.id;
+  const t = document.createElement("div"); t.className = "thumb";
+  if (v.poster) { const img = new Image(); img.src = "posters/" + v.poster; img.alt = ""; img.loading = "lazy"; t.append(img); }
+  else { const pv = document.createElement("video"); pv.src = "videos/" + v.file + "#t=1"; pv.muted = true; pv.preload = "metadata"; pv.playsInline = true; t.append(pv); }
+  const h = document.createElement("h2"); h.textContent = v.title;
+  a.append(t, h); grid.append(a);
+});
+
+const list = document.getElementById("list"), player = document.getElementById("player"),
+      pv = document.getElementById("pv"), copyBtn = document.getElementById("copy");
+function route(){
+  const v = videos.find(x => "#" + x.id === location.hash);
+  if (v) {
+    pv.src = "videos/" + v.file;
+    pv.poster = v.poster ? "posters/" + v.poster : "";
+    document.getElementById("ptitle").textContent = v.title;
+    document.getElementById("dl").href = "videos/" + v.file;
+    document.title = v.title + " · " + SITE_TITLE;
+    list.hidden = true; player.hidden = false; window.scrollTo(0,0);
+  } else {
+    pv.pause(); pv.removeAttribute("src"); pv.load();
+    document.title = SITE_TITLE;
+    list.hidden = false; player.hidden = true;
+  }
+}
+copyBtn.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = "Link copied"; }
+  catch { prompt("Copy this link:", location.href); }
+  setTimeout(() => copyBtn.textContent = "Copy link", 2000);
+});
+addEventListener("hashchange", route); route();
 </script>
 </body>
 </html>

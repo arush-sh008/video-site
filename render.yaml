@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: video-site
+    name: video-gallery
     runtime: static
     buildCommand: ""
     staticPublishPath: .

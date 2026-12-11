@@ -1,10 +1,15 @@
-# Video site
+# Video gallery
 
-Static site: `index.html` + `video.mp4` + `poster.jpg`. No build step.
+Static site. No build step.
 
-## Deploy
-1. Push this folder to a new GitHub repo.
-2. On Render: New → Static Site → pick the repo.
-   - Build command: (leave empty)
-   - Publish directory: `.`
-3. After it's live, replace `YOUR-SITE` in the `og:` tags in `index.html` with your Render URL and push again, so link previews show the thumbnail.
+## Add a video
+1. Upload the .mp4 to `videos/` (GitHub: open the folder → Add file → Upload files).
+2. Optional: upload a thumbnail .jpg to `posters/`.
+3. Edit `index.html` and add one line to the `videos` list:
+   `{ file: "my-video.mp4", title: "My video", poster: "my-video.jpg" },`
+4. Commit. Render redeploys in a minute or two.
+
+Each video's own link is `your-site.onrender.com/#title-in-lowercase-with-dashes`
+(the Copy link button on the video page gives you this).
+
+Use simple file names: lowercase, dashes, no spaces.
