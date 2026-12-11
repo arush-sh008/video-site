@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watch the video</title>
+<meta name="description" content="Watch this video in its original quality.">
+<!-- Link preview (Instagram DMs, WhatsApp, etc.). Replace YOUR-SITE with your Render URL. -->
+<meta property="og:title" content="Watch the video">
+<meta property="og:description" content="Original quality, no compression.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://YOUR-SITE.onrender.com/poster.jpg">
+<meta property="og:video" content="https://YOUR-SITE.onrender.com/video.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
+<meta name="theme-color" content="#15171f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15171f;--screen:#000;--fg:#ece8df;--muted:#8d909c;--accent:#e0b25c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:1100px}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:var(--screen);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+video{display:block;width:100%;max-height:82vh;background:var(--screen)}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--accent);display:grid;place-items:center;transition:transform .2s}
+.play:hover{transform:scale(1.06)}
+.play:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.play svg{width:30px;height:30px;margin-left:5px;fill:var(--bg)}
+.play[hidden]{display:none}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:13px}
+footer a{color:var(--fg);text-decoration:none;font-weight:600}
+footer a:hover{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.play{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="frame">
+    <video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+    <button class="play" id="p" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+  </div>
+  <footer>
+    <span>Original quality</span>
+    <a href="video.mp4" download>Download video</a>
+  </footer>
+</main>
+<script>
+const v=document.getElementById('v'),p=document.getElementById('p');
+p.addEventListener('click',()=>{v.controls=true;p.hidden=true;v.play();});
+v.addEventListener('play',()=>{v.controls=true;p.hidden=true;});
+</script>
+</body>
+</html>
